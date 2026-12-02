@@ -39,14 +39,16 @@ def webp_size(path: Path) -> tuple[int, int]:
 
 
 def expand_photo(m: re.Match) -> str:
-    """<img data-photo="nom" alt="…"> → image responsive complète (800 / 1600 px)."""
+    """<img data-photo="nom" alt="…"> → image responsive complète (400 / 800 / 1600 px)."""
     tag = m.group(0)
     name = re.search(r'data-photo="([^"]+)"', tag).group(1)
+    tiny = f"assets/img/photos/{name}-400.webp"
     small, big = f"assets/img/photos/{name}-800.webp", f"assets/img/photos/{name}-1600.webp"
     w, h = webp_size(PHOTOS / f"{name}-800.webp")
+    srcset = (f"{tiny} 400w, " if (PHOTOS / f"{name}-400.webp").exists() else "") + f"{small} 800w, {big} 1600w"
     attrs = MANAGED.sub("", tag[4:-1].rstrip(" /"))
     loading = "eager" if "data-eager" in tag else "lazy"
-    return (f'<img src="{small}" srcset="{small} 800w, {big} 1600w" width="{w}" height="{h}" '
+    return (f'<img src="{small}" srcset="{srcset}" width="{w}" height="{h}" '
             f'loading="{loading}" decoding="async"{attrs}>')
 
 
