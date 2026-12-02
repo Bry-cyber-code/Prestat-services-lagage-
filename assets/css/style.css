@@ -100,7 +100,7 @@ ul { padding-left: 1.2em; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: .5rem;
   font: 600 .8rem/1 var(--font-head); letter-spacing: .14em; text-transform: uppercase;
-  color: var(--green-600); background: var(--green-100);
+  color: var(--green-700); background: var(--green-100);
   padding: .55rem .9rem; border-radius: 999px; margin-bottom: 1.1rem;
 }
 .eyebrow .icon { width: 1rem; height: 1rem; }
@@ -712,3 +712,4 @@ a.contact-card:hover { transform: translateX(6px); border-color: var(--green-400
 .legal-item__body strong { color: var(--ink); }
 @media (max-width: 640px) { .legal-item__body { padding-left: 1.1rem; } }
 .site-footer .brand__name span { color: var(--green-400); } /* contraste suffisant sur fond sombre */
+.legal-title { font: inherit; margin: 0; color: inherit; letter-spacing: inherit; }
