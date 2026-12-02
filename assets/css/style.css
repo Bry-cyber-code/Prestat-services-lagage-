@@ -713,3 +713,13 @@ a.contact-card:hover { transform: translateX(6px); border-color: var(--green-400
 @media (max-width: 640px) { .legal-item__body { padding-left: 1.1rem; } }
 .site-footer .brand__name span { color: var(--green-400); } /* contraste suffisant sur fond sombre */
 .legal-title { font: inherit; margin: 0; color: inherit; letter-spacing: inherit; }
+
+/* ---------- Liens « Voir la page… » dans les cartes, bloc « Et aussi » ---------- */
+.offer__link { display: inline-flex; align-items: center; gap: .4rem; margin-top: 1.1rem; font: 700 .95rem/1.2 var(--font-head); color: var(--green-700); text-decoration: none; }
+.offer__link .icon { transition: transform .3s var(--ease); }
+.offer__link:hover .icon { transform: translateX(4px); }
+.services-more__title { margin: 2.4rem 0 1rem; font-size: 1.2rem; }
+.other-services--4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1100px) { .other-services--4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px) { .other-services--4 { grid-template-columns: 1fr; } }
+.mega { width: min(720px, 92vw); }

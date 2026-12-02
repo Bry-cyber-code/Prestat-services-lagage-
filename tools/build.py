@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SERVICES = {"elagage-abattage", "taille-de-haie", "entretien-terrain-et-maison", "autres-travaux"}
+SERVICES = {"elagage-abattage", "abattage-arbres", "dessouchage", "taille-de-haie", "debroussaillage", "entretien-terrain-et-maison", "demoussage-toiture", "autres-travaux"}
 
 
 def render(partial: str, page: str) -> str:
